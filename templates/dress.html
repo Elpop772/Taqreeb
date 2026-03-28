@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفساتين</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Swiper CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+    />
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- ===== Navbar ===== -->
+<nav class="bg-white shadow-md">
+  <div class="container mx-auto flex justify-between items-center p-4">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-3">
+      <img src="{% static 'imgs/logo.jpeg' %}" class="w-12 h-12 rounded-full">
+    </div>
+
+    <!-- Links -->
+    <div class="flex gap-4">
+      <button class="bg-pink-500 text-white px-4 py-2 rounded hover:scale-105 transition duration-300 shadow-lg hover:shadow-xl">
+        احجز الآن
+      </button>
+      <a href="{% url 'index' %}" class="bg-pink-500 text-white px-4 py-2 rounded hover:scale-105 transition duration-300 shadow-lg hover:shadow-xl">
+        الرئيسيه
+      </a>
+
+      <!-- قاعات -->
+      <div class="relative group">
+        <a href="#" class="bg-pink-500 text-white px-4 py-2 rounded hover:scale-105 transition duration-300 shadow-lg hover:shadow-xl">
+          قاعات
+        </a>
+        <ul class="absolute hidden group-hover:block bg-white shadow-lg mt-2 rounded p-3 space-y-2">
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">قصور الأفراح</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الفنادق</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الحدائق والنوادي</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">المطاعم</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الإستراحات</a></li>
+        </ul>
+      </div>
+
+      <!-- خدمات -->
+      <div class="relative group">
+        <a href="#" class="bg-pink-500 text-white px-4 py-2 rounded hover:scale-105 transition duration-300 shadow-lg hover:shadow-xl">
+          خدمات
+        </a>
+        <ul class="absolute hidden group-hover:block bg-white shadow-lg mt-2 rounded p-3 space-y-2">
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">كيك الزفاف</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الضيافة</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">زفات و دي جي</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">خواتم</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Auth -->
+    <div class="flex gap-3">
+      {% if user.is_authenticated %}
+        <span>مرحباً {{ user.username }}</span>
+        <a href="{% url 'logout' %}" class="text-red-500">خروج</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="px-4 py-2 bg-pink-500 text-white rounded">دخول</a>
+        <a href="{% url 'signup' %}" class="px-4 py-2 border rounded">حساب</a>
+      {% endif %}
+    </div>
+
+  </div>
+</nav>
+
+<!-- ===== Main Content ===== -->
+<div class="max-w-6xl mx-auto py-10 px-4">
+    <h1 class="text-3xl font-bold text-center mb-10 text-blue-600">
+        الفساتين المتاحه
+    </h1>
+
+    <!-- Swiper -->
+   <div class="swiper mySwiper">
+  <div class="swiper-wrapper">
+    {% for dress in dress %}
+      <div class="swiper-slide">
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
+          {% if dress.img %}
+            <img src="{{ dress.img.url }}" class="w-full h-48 object-cover">
+          {% endif %}
+          <div class="p-4">
+            <h2 class="text-xl font-bold text-gray-800 mb-2">{{ dress.owner }}</h2>
+            <h2 class="text-xl font-bold text-gray-800 mb-2">{{ dress.name }}</h2>
+            <h2 class="text-xl font-bold text-gray-800 mb-2">{{ dress.phone }}</h2>
+
+           
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <!-- Navigation arrows -->
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
+</div>
+
+<script>
+  var swiper = new Swiper(".mySwiper", {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    loop: true,
+  });
+</script>
+
+</body>
+</html>

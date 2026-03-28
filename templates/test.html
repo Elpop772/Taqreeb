@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز القاعة</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+<div class="max-w-3xl mx-auto mt-10 bg-white p-6 rounded-2xl shadow-lg">
+
+    <h1 class="text-2xl font-bold text-center mb-6 text-blue-600">
+        حجز {{ hall.name }}
+    </h1>
+
+    {% if hall.img %}
+        <img src="{{ hall.img.url }}" class="w-full h-64 object-cover rounded-xl mb-4">
+    {% endif %}
+
+    <p class="text-gray-700 mb-2">{{ hall.description }}</p>
+    <p class="text-lg font-semibold text-green-600 mb-4">
+        السعر: {{ hall.price }} جنيه
+    </p>
+
+    <hr class="my-4">
+
+    <!-- الأيام المحجوزة -->
+    <h3 class="text-lg font-bold mb-2">الأيام المحجوزة:</h3>
+    <ul class="mb-4 space-y-1">
+        {% for d in booked_dates %}
+            <li class="bg-red-100 text-red-600 px-3 py-1 rounded">
+                {{ d }}
+            </li>
+        {% empty %}
+            <li class="text-gray-500">لا يوجد حجوزات حتى الآن</li>
+        {% endfor %}
+    </ul>
+
+    <!-- الفورم -->
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+
+        <div>
+            <label class="block mb-1 font-medium">اختر التاريخ:</label>
+            <input type="text" name="date" id="dateInput"
+                class="w-full border border-gray-300 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                placeholder="اختر اليوم" required>
+        </div>
+
+        <div>
+            <label class="block mb-1 font-medium">اختار العدد:</label>
+            <input type="number" name="number" id="number"
+                class="w-full border border-gray-300 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                min="1"
+                required>
+        </div>
+
+        <button type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition">
+            تأكيد الحجز
+        </button>
+    </form>
+
+    <div class="mt-6 text-center">
+        <a href="{% url 'halls' %}" class="text-blue-500 hover:underline">
+            ← رجوع للقاعات
+        </a>
+    </div>
+
+</div>
+
+<!-- بيانات JSON للأيام المحجوزة -->
+{{ booked_dates|json_script:"booked-dates" }}
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    const bookedDates = JSON.parse(document.getElementById('booked-dates').textContent);
+
+    flatpickr("#dateInput", {
+        dateFormat: "Y-m-d",
+        disable: bookedDates,   // الأيام المحجوزة غير قابلة للاختيار
+        minDate: "today"        // اليوم الحالي وما بعده
+    });
+</script>
+
+</body>
+</html>

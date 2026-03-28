@@ -1,0 +1,186 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القاعات</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 font-sans">
+       <!-- ===== Navbar ===== -->
+<nav class="bg-white shadow-md">
+  <div class="container mx-auto flex justify-between items-center p-4">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-3">
+      <img src="{% static 'imgs/logo.jpeg' %}" class="w-12 h-12 rounded-full">
+    </div>
+
+    <!-- Links -->
+     <button class="bg-pink-500 text-white px-4 py-2 rounded
+     hover:scale-105 transition duration-300
+     shadow-lg hover:shadow-xl" >
+  احجز الآن
+</button>
+     <a class="bg-pink-500 text-white px-4 py-2 rounded
+     hover:scale-105 transition duration-300
+     shadow-lg hover:shadow-xl" href="{% url 'index' %}">
+   الرئيسيه
+</a>
+    <div class="flex gap-8">
+
+      <!-- قاعات -->
+      <div class="relative group">
+        <a href="#" class="bg-pink-500 text-white px-4 py-2 rounded
+        hover:scale-105 transition duration-300
+        shadow-lg hover:shadow-xl ">قاعات</a>
+        <ul class="absolute hidden group-hover:block bg-white shadow-lg mt-2 rounded p-3 space-y-2">
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">قصور الأفراح</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الفنادق</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الحدائق والنوادي</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">المطاعم</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الإستراحات</a></li>
+        </ul>
+      </div>
+
+      <!-- خدمات -->
+      <div class="relative group">
+        <a href="#" class="bg-pink-500 text-white px-4 py-2 rounded
+     hover:scale-105 transition duration-300
+     shadow-lg hover:shadow-xl">خدمات</a>
+        <ul class="absolute hidden group-hover:block bg-white shadow-lg mt-2 rounded p-3 space-y-2">
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center"> كيك الزفاف</a></li>
+          <li><a href="#"class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الضيافة</a></li>
+          <li><a href="#"class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">زفات و دي جي</a></li>
+          <li><a href="#"class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">خواتم</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Auth -->
+    <div class="flex gap-3">
+      {% if user.is_authenticated %}
+        <span>مرحباً {{ user.username }}</span>
+        <a href="{% url 'logout' %}" class="text-red-500">خروج</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="px-4 py-2 bg-pink-500 text-white rounded">دخول</a>
+        <a href="{% url 'signup' %}" class="px-4 py-2 border rounded">حساب</a>
+      {% endif %}
+    </div>
+
+  </div>
+</nav>
+<!-- ===== Filter ===== -->
+
+<div class="max-w-6xl mx-auto px-4 mt-10">
+
+<form method="GET"
+  class="bg-white p-4 rounded-xl shadow mb-10 flex flex-wrap gap-4 justify-center">
+
+<input type="text" name="search"
+ value="{{ request.GET.search }}"
+ placeholder="ابحث باسم القاعة"
+ class="border p-2 rounded w-full md:w-1/5 focus:ring-2 focus:ring-pink-400 outline-none">
+
+<input type="text" name="location"
+ value="{{ request.GET.location }}"
+ placeholder="المكان"
+ class="border p-2 rounded w-full md:w-1/5 focus:ring-2 focus:ring-pink-400 outline-none">
+
+<input type="number" name="min_price"
+ value="{{ request.GET.min_price }}"
+ placeholder="أقل سعر"
+ class="border p-2 rounded w-full md:w-1/6">
+
+<input type="number" name="max_price"
+ value="{{ request.GET.max_price }}"
+ placeholder="أعلى سعر"
+ class="border p-2 rounded w-full md:w-1/6">
+
+<select name="sort"
+ class="border p-2 rounded w-full md:w-1/6"> <option value="">ترتيب</option>
+<option value="cheap" {% if request.GET.sort == 'cheap' %}selected{% endif %}>الأرخص</option>
+<option value="expensive" {% if request.GET.sort == 'expensive' %}selected{% endif %}>الأغلى</option> </select>
+
+<button type="submit"
+ class="bg-pink-600 text-white px-6 py-2 rounded hover:bg-pink-700 transition"> بحث </button>
+
+<a href="{% url 'halls' %}"
+ class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400">
+مسح </a>
+
+</form>
+
+</div>
+
+{% if not user.is_authenticated %}
+<script>
+    alert("⚠️ لازم تسجل دخول عشان تقدر تحجز القاعة");
+    window.location.href = "{% url 'login' %}";
+</script>
+{% endif %}
+<div class="max-w-6xl mx-auto py-10 px-4">
+
+    <h1 class="text-3xl font-bold text-center mb-10 text-blue-600">
+        القاعات المتاحة
+    </h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        {% for hall in halls %}
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
+
+            {% if hall.img %}
+                <img src="{{ hall.img.url }}" class="w-full h-48 object-cover">
+            {% endif %}
+
+            <div class="p-4">
+                 <h2 class="text-xl font-bold text-gray-800 mb-2">
+                    {{ hall.owner }}
+                </h2>
+
+                <h2 class="text-xl font-bold text-gray-800 mb-2">
+                    {{ hall.name }}
+                </h2>
+
+                <p class="text-gray-600 text-sm mb-3">
+                    {{ hall.description }}
+                </p>
+                <p class="text-gray-600 text-sm mb-3">
+                    {{ hall.capacity }}
+                </p>
+
+                <p class="text-green-600 font-semibold mb-4">
+                    {{ hall.price }} جنيه
+                </p>
+                <p class="text-green-600 font-semibold mb-4">
+                    {{ hall.location }} 
+                </p>
+
+                {% if user.is_authenticated %}
+               
+    <a href="{% url 'book_hall' hall.id %}"
+       class="block text-center bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition">
+        احجز الآن
+    </a>
+{% else %}
+    <a href="{% url 'login' %}"
+       class="block text-center bg-gray-400 text-white py-2 rounded-lg">
+        سجل دخول للحجز
+    </a>
+{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

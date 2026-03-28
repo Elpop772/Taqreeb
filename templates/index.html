@@ -1,0 +1,216 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taqreeb.net</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="font-[Poppins] bg-gray-50 ">
+
+
+<!-- ===== Navbar ===== -->
+<nav class="bg-white shadow-md">
+  <div class="container mx-auto flex justify-between items-center p-4">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-3">
+      <img src="{% static 'imgs/logo.jpeg' %}" class="w-12 h-12 rounded-full" alt="img">
+    </div>
+
+    <!-- Links -->
+     <a class="bg-pink-500 text-white px-4 py-2 rounded
+     hover:scale-105 transition duration-300
+     shadow-lg hover:shadow-xl" href="{% url 'halls' %}">
+  احجز الآن
+  </a>
+    <div class="flex gap-8">
+      <!-- قاعات-->
+      <div class="relative group">
+        <a href="{% url 'add_hall' %}" class="bg-pink-500 text-white px-4 py-2 rounded
+        hover:scale-105 transition duration-300 
+        shadow-lg hover:shadow-xl">اضف قاعتك بنفسك</a>
+        </div>
+        <div class="relative group">
+        <a href="#" class="bg-pink-500 text-white px-4 py-2 rounded
+        hover:scale-105 transition duration-300
+        shadow-lg hover:shadow-xl ">قاعات</a>
+        <ul class="absolute hidden group-hover:block bg-white shadow-lg mt-2 rounded p-3 space-y-2">
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">قصور الأفراح</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الفنادق</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الحدائق والنوادي</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">المطاعم</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الإستراحات</a></li>
+        </ul>
+      </div>
+
+      <!-- خدمات -->
+      <div class="relative group">
+        <a href="#" class="bg-pink-500 text-white px-4 py-2 rounded
+     hover:scale-105 transition duration-300
+     shadow-lg hover:shadow-xl">خدمات</a>
+        <ul class="absolute hidden group-hover:block bg-white shadow-lg mt-2 rounded p-3 space-y-2">
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center"> كيك الزفاف</a></li>
+          <li><a href="#"class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الضيافة</a></li>
+          <li><a href="#"class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">زفات و دي جي</a></li>
+          <li><a href="#"class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">خواتم</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Auth -->
+    <div class="flex gap-3">
+      {% if user.is_authenticated %}
+        <span>مرحباً {{ user.username }}</span>
+        <a href="{% url 'logout' %}" class="text-red-500">خروج</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="px-4 py-2 bg-pink-500 text-white rounded">دخول</a>
+        <a href="{% url 'signup' %}" class="px-4 py-2 border rounded">حساب</a>
+      {% endif %}
+    </div>
+
+  </div>
+</nav>
+<!-- ===== Hero ===== -->
+<section class="bg-[url('https://e1.pxfuel.com/desktop-wallpaper/580/502/desktop-wallpaper-best-4-event-planner-backgrounds-on-hip-corporate-event.jpg')] bg-cover bg-center text-white text-center py-32">
+  <h1 class="text-5xl font-bold mb-4">تقريب</h1>
+  <p class="text-xl mb-6">الدليل الأكبر لخدمات الأفراح في مصر</p>
+  <a href="#all-services" class="bg-pink-500 px-6 py-3 rounded text-white">اكتشف القاعات</a>
+
+</section>
+<section id="featured-halls" class="py-16 container mx-auto">
+  <h2 class="text-3xl font-bold text-center mb-10">القاعات المميزة</h2>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    {% for hall in halls %}
+      <div class="bg-white rounded shadow overflow-hidden">
+        <img src="{% static 'imgs/1.jpg' %}" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h3 class="font-bold">{{ hall.name }}</h3>
+          <!-- <p class="text-gray-500">{{ hall.city }}</p> -->
+          <p class="text-pink-500 font-bold">{{ hall.price }} جنيه</p>
+          <a href="{% url 'book_hall' hall.id %}" class="bg-pink-500 text-white px-4 py-2 rounded block text-center">
+            احجز الآن
+          </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ===== Services ===== -->
+<section id="all-services" class="py-16 bg-gray-50">
+
+  <div class="container mx-auto px-4">
+
+    <!-- عنوان القسم -->
+    <h2 class="text-3xl font-bold text-center mb-12">خدمات الأفراح</h2>
+
+    <!-- القسم الرئيسي: صورة كبيرة + مربعات -->
+    <div class="flex flex-col md:flex-row gap-6">
+
+      <!-- صورة كبيرة -->
+      <div class="w-full md:w-1/2 h-96 md:h-[500px] rounded-lg overflow-hidden relative">
+        <img src="https://images.pexels.com/photos/157757/wedding-dresses-fashion-character-bride-157757.jpeg" 
+             alt="فستان الزفاف"
+             class="w-full h-full object-cover">
+        <div class="absolute bottom-0 w-full bg-black/50 text-white text-center py-4">
+          <a href="{% url 'dress' %}">فساتين الزفاف</a>
+        </div>
+      </div>
+
+      <!-- مربعات -->
+      <div class="w-full md:w-1/2 grid grid-cols-2 gap-4">
+        
+        <div class="relative h-48 rounded-lg overflow-hidden">
+          <img src="{% static 'imgs/1.jpg' %}" alt="قاعات الزفاف" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-black/40 flex items-center justify-center text-white text-lg font-semibold">
+            <a href="{% url 'halls' %}">قاعات الزفاف</a>
+          </div>
+        </div>
+
+        <div class="relative h-48 rounded-lg overflow-hidden">
+          <img src="{% static 'imgs/11.jpg' %}" alt="دعوة زواج" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-black/40 flex items-center justify-center text-white text-lg font-semibold">
+            دعوة زواج
+          </div>
+        </div>
+
+        <div class="relative h-48 rounded-lg overflow-hidden">
+          <img src="{% static 'imgs/2.jpg' %}" alt="تصميم الطاولات" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-black/40 flex items-center justify-center text-white text-lg font-semibold">
+            تنسيق الطاولات
+          </div>
+        </div>
+
+        <div class="relative h-48 rounded-lg overflow-hidden">
+          <img src="{% static 'imgs/3.jpg' %}" alt="صور أخرى" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-black/40 flex items-center justify-center text-white text-lg font-semibold">
+            تصوير وفيديو
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Grid الخدمات الصغيرة -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+      <div class="bg-white p-6 text-center rounded-lg shadow hover:shadow-lg transition">الشعر والمكياج</div>
+      <div class="bg-white p-6 text-center rounded-lg shadow hover:shadow-lg transition">كيك الزفاف</div>
+      <div class="bg-white p-6 text-center rounded-lg shadow hover:shadow-lg transition">بوفيه وضيافة</div>
+      <div class="bg-white p-6 text-center rounded-lg shadow hover:shadow-lg transition">دي جي</div>
+      <div class="bg-white p-6 text-center rounded-lg shadow hover:shadow-lg transition">مجوهرات</div>
+      <div class="bg-white p-6 text-center rounded-lg shadow hover:shadow-lg transition">تجميل</div>
+      <div class="bg-white p-6 text-center rounded-lg shadow hover:shadow-lg transition">زهور</div>
+      <div class="bg-white p-6 text-center rounded-lg shadow hover:shadow-lg transition">سيارة الزفة</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="bg-black text-white text-center p-6 mt-10">
+  © 2026 تقريب | جميع الحقوق محفوظة
+</footer>
+<!-- Popup Modal -->
+<div id="popup" class="fixed inset-0 hidden items-center justify-center bg-black/50 z-50">
+  <div class="bg-white p-6 rounded-lg shadow-lg text-center w-80">
+
+    <p id="popup-text" class="text-lg mb-4"></p>
+
+    <button onclick="closePopup()" class="bg-pink-500 text-white px-4 py-2 rounded">
+      حسناً
+    </button>
+
+  </div>
+</div>
+
+<script>
+  function showPopup(message) {
+    document.getElementById('popup-text').innerText = message;
+    document.getElementById('popup').classList.remove('hidden');
+    document.getElementById('popup').classList.add('flex');
+  }
+
+  function closePopup() {
+    document.getElementById('popup').classList.add('hidden');
+  }
+
+  // عرض رسائل Django
+  {% if messages %}
+        {% for message in messages %}
+          showPopup("{{ message }}");
+      {% endfor %}
+  {% endif %}
+</script>
+</body>
+</html>

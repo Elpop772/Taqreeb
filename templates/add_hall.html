@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز القاعة</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+
+<body class="bg-gray-100 font-sans">
+    <!-- ===== Navbar ===== -->
+<nav class="bg-white shadow-md">
+  <div class="container mx-auto flex justify-between items-center p-4">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-3">
+      <img src="{% static 'imgs/logo.jpeg' %}" class="w-12 h-12 rounded-full">
+    </div>
+
+    <!-- Links -->
+     <button class="bg-pink-500 text-white px-4 py-2 rounded
+     hover:scale-105 transition duration-300
+     shadow-lg hover:shadow-xl" >
+  احجز الآن
+</button>
+     <a class="bg-pink-500 text-white px-4 py-2 rounded
+     hover:scale-105 transition duration-300
+     shadow-lg hover:shadow-xl" href="{% url 'index' %}">
+   الرئيسيه
+</a>
+    <div class="flex gap-8">
+
+      <!-- قاعات -->
+      <div class="relative group">
+        <a href="#" class="bg-pink-500 text-white px-4 py-2 rounded
+        hover:scale-105 transition duration-300
+        shadow-lg hover:shadow-xl ">قاعات</a>
+        <ul class="absolute hidden group-hover:block bg-white shadow-lg mt-2 rounded p-3 space-y-2">
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">قصور الأفراح</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الفنادق</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الحدائق والنوادي</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">المطاعم</a></li>
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الإستراحات</a></li>
+        </ul>
+      </div>
+
+      <!-- خدمات -->
+      <div class="relative group">
+        <a href="#" class="bg-pink-500 text-white px-4 py-2 rounded
+     hover:scale-105 transition duration-300
+     shadow-lg hover:shadow-xl">خدمات</a>
+        <ul class="absolute hidden group-hover:block bg-white shadow-lg mt-2 rounded p-3 space-y-2">
+          <li><a href="#" class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center"> كيك الزفاف</a></li>
+          <li><a href="#"class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">الضيافة</a></li>
+          <li><a href="#"class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">زفات و دي جي</a></li>
+          <li><a href="#"class="block bg-white shadow hover:scale-105 transition p-6 rounded text-center">خواتم</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Auth -->
+    <div class="flex gap-3">
+      {% if user.is_authenticated %}
+        <span>مرحباً {{ user.username }}</span>
+        <a href="{% url 'logout' %}" class="text-red-500">خروج</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="px-4 py-2 bg-pink-500 text-white rounded">دخول</a>
+        <a href="{% url 'signup' %}" class="px-4 py-2 border rounded">حساب</a>
+      {% endif %}
+    </div>
+
+  </div>
+</nav>
+<form method="POST" enctype="multipart/form-data" 
+      class="max-w-lg mx-auto bg-white p-8 rounded-2xl shadow-lg space-y-5">
+  {% csrf_token %}
+
+  <h2 class="text-2xl font-bold text-center text-gray-800">إضافة قاعة جديدة</h2>
+
+  <!-- اسم القاعة -->
+  <input type="text" name="name" placeholder="اسم القاعة" required
+    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-pink-400">
+  <input type="text" name="description" placeholder="وصف القاعه " required
+    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-pink-400">
+  <input type="text" name="capacity" placeholder="السعه  " required
+    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-pink-400">
+
+  <!-- السعر -->
+  <input type="number" name="price" placeholder="السعر" required
+    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-pink-400">
+
+  <!-- المكان -->
+  <input type="text" name="location" placeholder="المكان" required
+    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-pink-400">
+
+  <!-- الصورة -->
+  <input type="file" name="img" required
+    class="w-full border border-gray-300 rounded-lg p-2 bg-gray-50 cursor-pointer">
+
+  <!-- زر -->
+  <button type="submit"
+    class="w-full bg-pink-500 text-white py-3 rounded-lg font-semibold 
+           hover:bg-pink-600 hover:scale-105 transition duration-300 shadow-md">
+    إضافة القاعة
+  </button>
+
+</form>
+</body>
+</html>
